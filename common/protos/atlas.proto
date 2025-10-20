@@ -1,0 +1,48 @@
+syntax = "proto3";
+package atlas;
+
+message DroneId {
+  string serial = 1;
+}
+
+message Pose {
+  double lat = 1;
+  double lon = 2;
+  double alt_m = 3;
+  double heading_deg = 4;
+}
+
+message Health {
+  double battery_pct = 1;
+  bool gps_fix = 2;
+  int32 sats = 3;
+  double link_quality = 4; // 0..1
+}
+
+message Telemetry {
+  DroneId id = 1;
+  Pose pose = 2;
+  Health health = 3;
+  int64 ts_ms = 4;
+}
+
+message Waypoint {
+  double lat = 1;
+  double lon = 2;
+  double alt_m = 3;
+  double hold_s = 4;
+}
+
+message Mission {
+  string mission_id = 1;
+  repeated Waypoint waypoints = 2;
+  string policy = 3; // e.g., "RTL_ON_LOW_BATT"
+}
+
+message Event {
+  string type = 1;       // e.g., "FAILSAFE_BATT"
+  string severity = 2;   // INFO/WARN/CRIT
+  string message = 3;
+  int64 ts_ms = 4;
+  DroneId id = 5;
+}
